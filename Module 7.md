@@ -16,12 +16,37 @@ Else
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+struct eligible {
+    int age;
+    char n[50];
+};
+
+int main() {
+    struct eligible e;
+
+    printf("Enter age: ");
+    scanf("%d", &e.age);
+    printf("Enter name: ");
+    scanf("%49s", e.n);
+
+    if (e.age <= 6)
+        printf("Vaccine Eligibility: No\n");
+    else
+        printf("Vaccine Eligibility: Yes\n");
+
+    printf("Age  : %d\n", e.age);
+    printf("Name : %s\n", e.n);
+    return 0;
+}
+```
 
 
 Output:
 
-//paste your output here
+<img width="1077" height="182" alt="image" src="https://github.com/user-attachments/assets/ff1154ec-7fe7-40c1-9443-4eb9c3f95203" />
 
 
 Result:
@@ -44,7 +69,33 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+struct numbers {
+    int a;
+    int b;
+};
+
+/* Takes a structure as argument and returns a structure */
+struct numbers add(struct numbers n) {
+    struct numbers result;
+    result.a = n.a + n.b;   /* sum stored in a */
+    result.b = n.b;
+    return result;
+}
+
+int main() {
+    struct numbers n, r;
+
+    printf("Enter the values of a and b: ");
+    scanf("%d %d", &n.a, &n.b);
+
+    r = add(n);
+    printf("Sum of %d and %d = %d\n", n.a, n.b, r.a);
+    return 0;
+}
+```
 
 
 
@@ -52,7 +103,7 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="715" height="68" alt="image" src="https://github.com/user-attachments/assets/1058bef9-8f6b-4451-9014-be017d8112ec" />
 
 
 
@@ -86,7 +137,30 @@ Use scanf to input the file name into the name array.
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    FILE *p;
+    char name[50];
+
+    printf("Enter the file name: ");
+    scanf("%49s", name);
+
+    p = fopen(name, "w");
+    if (p == NULL) {
+        printf("Error: unable to create the file.\n");
+        exit(1);
+    }
+    printf("The file %s has been created successfully.\n", name);
+    printf("File opened successfully.\n");
+
+    fclose(p);
+    printf("File closed successfully.\n");
+    return 0;
+}
+```
 
 
 
@@ -94,7 +168,7 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="780" height="117" alt="image" src="https://github.com/user-attachments/assets/b88c5548-cca2-492c-b042-b9eed90ccd34" />
 
 
 
@@ -133,7 +207,39 @@ Use scanf to input the file name into the name array and the number of strings i
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    FILE *p;
+    char name[50], text[200];
+    int num, i;
+
+    printf("Enter the file name: ");
+    scanf("%49s", name);
+    printf("Enter the number of strings: ");
+    scanf("%d", &num);
+
+    p = fopen(name, "w");
+    if (p == NULL) {
+        printf("Error: unable to open the file.\n");
+        exit(1);
+    }
+    printf("File opened successfully.\n");
+
+    for (i = 0; i < num; i++) {
+        printf("Enter string %d: ", i + 1);
+        scanf(" %199[^\n]", text);
+        fputs(text, p);
+        fputs("\n", p);
+    }
+
+    fclose(p);
+    printf("Data added to the file successfully.\n");
+    return 0;
+}
+```
 
 
 
@@ -141,7 +247,7 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="795" height="195" alt="image" src="https://github.com/user-attachments/assets/afa2d41d-851b-4172-9987-3f5194521b26" />
 
 
 
@@ -187,20 +293,46 @@ Algorithm:
 
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
+struct subject {
+    char name[50];
+    int marks;
+};
 
+int main() {
+    int n, i;
+    struct subject *s;
 
+    printf("Enter the number of subjects: ");
+    scanf("%d", &n);
 
+    s = (struct subject *)malloc(n * sizeof(struct subject));
+    if (s == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1;
+    }
+
+    for (i = 0; i < n; i++) {
+        printf("Enter name and marks of subject %d: ", i + 1);
+        scanf("%49s %d", s[i].name, &s[i].marks);
+    }
+
+    printf("\nSubject Details\n");
+    printf("%-20s %s\n", "Subject", "Marks");
+    for (i = 0; i < n; i++)
+        printf("%-20s %d\n", s[i].name, s[i].marks);
+
+    free(s);
+    return 0;
+}
+```
 Output:
 
 
-//paste your output here
-
-
-
-
-
+<img width="852" height="197" alt="image" src="https://github.com/user-attachments/assets/310825ec-24ae-40b8-af27-62f79b6ea04f" />
 
 Result:
 Thus, the program is verified successfully
